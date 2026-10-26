@@ -14,7 +14,15 @@
   <img src="https://img.shields.io/badge/Deploy-Vercel-000?logo=vercel" />
 </p>
 
-![Insightra landing page](docs/screenshots/landing-hero.png)
+<p align="center">
+  <a href="https://insightra-ai.vercel.app"><img src="https://img.shields.io/badge/%F0%9F%9A%80%20Live%20Demo-insightra--ai.vercel.app-16150f?style=for-the-badge" alt="Live demo" /></a>
+</p>
+
+<p align="center">
+  <b>👉 Try it live: <a href="https://insightra-ai.vercel.app">https://insightra-ai.vercel.app</a></b>
+</p>
+
+[![Insightra landing page](docs/screenshots/landing-hero.png)](https://insightra-ai.vercel.app)
 
 ---
 

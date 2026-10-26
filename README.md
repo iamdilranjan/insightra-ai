@@ -25,13 +25,27 @@ Insightra is a NotebookLM-style app: upload PDFs, docs or links into a **noteboo
 - **Grounded answers** — every claim links to the exact source chunk.
 - **Agentic reasoning** — a LangGraph pipeline that routes → rewrites → retrieves → grades → compresses → generates → reflects, and retries until the answer is grounded.
 - **Hybrid search** — pgvector semantic search + Postgres full-text, fused with Reciprocal Rank Fusion.
-- **13 Studio tools** — mind map, flashcards, quiz, key insights, infographic, report, debate, contradiction finder, knowledge graph, interview and more.
+- **13 Studio tools** — audio overview, mind map, report, flashcards, quiz, infographic, key insights, compare, contradictions, debate, knowledge graph, interview and comic.
 - **Bring your own key** — Anthropic (Claude), Groq (Llama) or Google (Gemini); keys are encrypted at rest (AES-256-GCM).
 - **Sources** — PDF, DOCX, TXT, CSV, Markdown, pasted text, website crawl and YouTube transcripts.
 - **Sharing** — public read-only share links with comments.
 - **Plans & billing** — Free / Pro / Team gating enforced on client and server, Razorpay checkout.
 
 ## Screenshots
+
+**Notebook — sources on the left, cited chat on the right**
+
+![Notebook](docs/screenshots/notebook.png)
+
+**Studio — turn your sources into 13 kinds of artifacts**
+
+![Studio menu](docs/screenshots/studio-menu.png)
+
+| Dashboard | Settings — plans, models & API keys |
+|---|---|
+| ![Dashboard](docs/screenshots/dashboard.png) | ![Settings](docs/screenshots/settings.png) |
+
+### Landing page
 
 | Studio tools | Production RAG pipeline |
 |---|---|
@@ -123,7 +137,7 @@ node -e "console.log(require('crypto').randomBytes(48).toString('base64url'))"
 npm run dev
 ```
 
-Open http://localhost:3000, create an account, add a Groq or Gemini key in **Settings** (both have free tiers), create a notebook and upload a document.
+Open http://localhost:3000, create an account, then in **Settings** add an API key and pick a matching reasoning model (the default is Claude — choose a Llama model for a free Groq key, or Gemini for a free Google key). Create a notebook, upload a document and start asking.
 
 ## Deploy to Vercel
 

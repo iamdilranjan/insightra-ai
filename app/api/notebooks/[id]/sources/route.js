@@ -13,13 +13,22 @@ async function extractText(file, ext) {
   const buf = Buffer.from(await file.arrayBuffer());
   if (ext === "pdf") {
     // pdf-parse v2 API: new PDFParse({ data }).getText()
+    // The worker import must come first — it polyfills DOMMatrix & co. via
+    // @napi-rs/canvas, which serverless runtimes (Vercel) don't provide.
+    const { CanvasFactory } = await import("pdf-parse/worker");
     const { PDFParse } = await import("pdf-parse");
-    const parser = new PDFParse({ data: buf });
+    const parser = new PDFParse({ data: buf, CanvasFactory });
     const result = await parser.getText();
     return result?.text || "";
   }
-  // txt, md, csv, and anything else → decode as UTF-8 text
-  return buf.toString("utf8");
+  if (ext === "docx") {
+    // .docx is a zip of XML — decoding it as UTF-8 yields binary junk
+    const mammoth = (await import("mammoth")).default;
+    const { value } = await mammoth.extractRawText({ buffer: buf });
+    return value || "";
+  }
+  // txt, md, csv → decode as UTF-8 text (strip NULs, which Postgres rejects)
+  return buf.toString("utf8").replace(/\u0000/g, "");
 }
 
 async function ownsNotebook(uid, nbId) {

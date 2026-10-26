@@ -3,7 +3,7 @@ const nextConfig = {
   reactStrictMode: true,
   // Don't let webpack bundle pdf-parse / pdfjs — load them at runtime via require.
   experimental: {
-    serverComponentsExternalPackages: ["pdf-parse", "@langchain/langgraph", "@langchain/core"],
+    serverComponentsExternalPackages: ["pdf-parse", "@napi-rs/canvas", "@langchain/langgraph", "@langchain/core"],
   },
 };
 

@@ -1,0 +1,21 @@
+/* ============================================================
+   Palette override — unified with the landing page.
+   Warm cream + ink, editorial serif. Loaded LAST (after
+   theme.css) so it wins on tokens. Swap hex values to re-brand.
+   ============================================================ */
+
+:root {
+  --primary: #17181c;
+  --primary-rgb: 23, 24, 28;
+  --primary-hover: #000000;
+  --primary-transparent: rgba(23, 24, 28, .07);
+}
+[data-bs-theme="dark"] {
+  --primary-transparent: rgba(255, 255, 255, .08);
+}
+
+/* solid ink brand mark (matches the landing's dark logo tile) */
+.nb-brand-mark { background: #16150f; color: #fff; }
+
+/* ink avatar */
+.nb-avatar { background: #16150f !important; }
